@@ -32,9 +32,21 @@ Single package: `pnpm -F @pixel-io/components <script>` (e.g. `pnpm -F @pixel-io
 - Prettier: single quotes, 120 print width, 2 spaces; SCSS/CSS use double quotes.
 - TypeScript is strict with `noUnusedLocals`/`noUnusedParameters`/`noImplicitReturns`.
 
+## Guardrails
+
+- NEVER push code (`git push`, force-push, tags, or PR branches) without explicitly asking for and receiving the user's permission first.
+- NEVER read or expand environment variables (e.g. no `printenv`, `env`, `echo $VAR`, or expanding `$VAR` in commands).
+- NEVER commit secrets, keys, tokens, or credentials. Never hardcode or log them in source, tests, or stories.
+- NEVER run destructive or irreversible commands (`rm -rf`, `git reset --hard`, `git clean -fd`, history rewrites) without explicit confirmation.
+- NEVER skip hooks (`--no-verify`, `--no-gpg-sign`) or bypass CI checks.
+- NEVER hand-edit generated artifacts (`dist/`, `storybook-static/`, custom-elements manifests, lockfiles); regenerate them instead.
+- NEVER downgrade, hand-edit, or delete `pnpm-lock.yaml`; commit lockfile changes only alongside the dependency change that caused them.
+- NEVER commit directly to `main`; work on a branch and open a PR only when asked.
+- Ask before adding or removing dependencies, changing toolchain/versions, or running workspace-wide installs/builds that mutate the repo.
+
 ## Conventions
 
 - Commits follow Conventional Commits (enforced by commitlint + husky). Use `pnpm commit` (commitizen) for the guided flow.
 - `pre-commit` runs per-workspace `lint-staged`; `pre-push` runs `pnpm check && pnpm test`.
 - Releases are automated with release-please; `components` and `styles` are a linked-versions group with a shared version (currently `0.4.5`). Don't hand-edit versions or changelogs.
-- Toolchain: Node 20 (CI) / Node 24 (devcontainer), pnpm 12. Respect `pnpm-lock.yaml` (`--frozen-lockfile` in CI).
+- Toolchain: Node 24 (CI & devcontainer), pnpm 12. Respect `pnpm-lock.yaml` (`--frozen-lockfile` in CI).
