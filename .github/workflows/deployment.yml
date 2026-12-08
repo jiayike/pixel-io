@@ -36,12 +36,13 @@ jobs:
       - name: Build
         run: pnpm build:docs
 
-      - name: Upload
-        uses: actions/upload-artifact@v7
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
         with:
-          name: page
           path: libraries/storybook/storybook-static
-          if-no-files-found: error
 
   deploy:
     runs-on: ubuntu-latest
@@ -50,20 +51,6 @@ jobs:
       name: github-pages
       url: ${{steps.deployment.outputs.page_url}}
     steps:
-      - name: Download artifact
-        uses: actions/download-artifact@v8
-        with:
-          name: page
-          path: .
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v6
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: .
-
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
