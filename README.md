@@ -8,7 +8,7 @@ UI component library
 
 ## Requirements
 
-- pnpm ^8.15.6
+- pnpm 12
 
 ## Install
 

@@ -3,3 +3,10 @@ packages:
   - "packages/*"
   # third party libraries
   - "libraries/*"
+autoInstallPeers: true
+shamefullyHoist: true
+allowBuilds:
+  '@swc/core': true
+  esbuild: true
+overrides:
+  '@types/mime': ^3.0.0

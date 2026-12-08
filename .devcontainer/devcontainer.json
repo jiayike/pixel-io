@@ -12,7 +12,10 @@
   // "forwardPorts": [],
 
   // Use 'postCreateCommand' to run commands after the container is created.
-  "postCreateCommand": "pnpm install",
+  "postCreateCommand": {
+    "install-pnpm": "pnpm install",
+    "install-opencode": "curl -fsSL https://opencode.ai/install | bash -s -- --version 1.19.6"
+  },
 
   // Configure tool-specific properties.
   "customizations": {
