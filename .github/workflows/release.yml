@@ -16,7 +16,7 @@ jobs:
         id: release
 
       - if: ${{ fromJSON(steps.release.outputs.releases_created) }}
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - if: ${{ fromJSON(steps.release.outputs.releases_created) }}
         uses: ./.github/actions/node-setup

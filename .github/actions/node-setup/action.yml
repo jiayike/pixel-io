@@ -5,7 +5,7 @@ inputs:
   node-version:
     description: node version
     required: true
-    default: "20"
+    default: "24"
   pnpm-version:
     description: pnpm version
     required: true
@@ -15,12 +15,12 @@ runs:
   using: composite
   steps:
     - name: Install pnpm
-      uses: pnpm/action-setup@v4
+      uses: pnpm/action-setup@v6
       with:
         version: ${{ inputs.pnpm-version }}
 
     - name: Install Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
         node-version: ${{ inputs.node-version }}
         registry-url: "https://registry.npmjs.org"
